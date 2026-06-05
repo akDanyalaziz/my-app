@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema(
         email: {
             type: String,
             required: true,
+            unique: true,
         },
          password: {
             type: String,
@@ -17,6 +18,35 @@ const userSchema = new mongoose.Schema(
         },
         role:{
             type: String, enum:["admin","user"], required:true
+        },
+        registrationNo: {
+            type: String,
+        },
+        university: {
+            type: String,
+        },
+        status: {
+            type: String,
+            enum: ["pending", "active", "rejected"],
+            default: "active",
+        },
+        phone: {
+            type: String,
+        },
+        department: {
+            type: String,
+        },
+        semester: {
+            type: String,
+        },
+        batch: {
+            type: String,
+        },
+        address: {
+            type: String,
+        },
+        dob: {
+            type: String,
         },
         profileImage: {
             type: String,

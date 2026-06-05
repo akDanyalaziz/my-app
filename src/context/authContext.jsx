@@ -16,8 +16,8 @@ const authContext = ({children}) => {
                 if(token){
                     const response = await axios.get('http://localhost:3000/api/auth/verify', {
                         headers: {
-                            "Authorization": `Bearer ${token}`
-                        }
+                           "Authorization": `Bearer ${token}`
+                        },
             })
 
                     if(response.data.success){
@@ -28,7 +28,7 @@ const authContext = ({children}) => {
                 }
 
             }catch(error){
-                if(error.response && !error.response.data.success){
+                if(error.response && !error.response.data.error){
                     setUser(null)
                  }
 
@@ -36,7 +36,7 @@ const authContext = ({children}) => {
                 setLoading(false)
             }
     }
-        verifyUser()
+    verifyUser()
     }, [])
 
     const login = (user) => {
